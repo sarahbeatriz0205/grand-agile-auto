@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Grand Agile Auto VI"
+    />
+    <title>Grand Agile Auto VI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="script.js" type="module"></script>
+  </head>
+  <body>
+    <header class="hero" id="inicio">
+      <div class="hero__shade"></div>
+      <div class="hero__content page-width">
+        <img class="hero__logo" src="/assets/5fe8d.png" alt="Grand Agile Auto VI" />
+        <div class="hero__copy">
+          <h1>GRAND AGILE AUTO VI</h1>
+          <p>Explorando o mundo e os segredos das metodologias ágeis<br />no universo do Processo de Software</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section authors" id="autores">
+        <div class="page-width">
+          <h2 class="section-title">AUTORES</h2>
+          <div class="author-grid">
+            <article class="author-card"><h3>SARAH BEATRIZ</h3></article>
+            <article class="author-card"><h3>SAMUEL CHAD</h3></article>
+          </div>
+        </div>
+      </section>
+
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Explorar conteúdo</button>
+        <div class="nav-links page-width" id="nav-links">
+          <a href="#historia">História</a>
+          <a href="#papeis">Papéis</a>
+          <a href="#ciclo">Ciclo de Vida e Atividades</a>
+          <a href="#diagrama">Diagrama de Atividades</a>
+          <a href="#glossario">Glossário</a>
+          <a href="#documento">Documento</a>
+        </div>
+      </nav>
+
+      <section class="story" id="historia">
+        <div class="story__shade"></div>
+        <div class="story__content page-width">
+          <div class="story__heading">
+            <span class="location-marker" aria-hidden="true">●</span>
+            <h2>PDS, TADS.</h2>
+          </div>
+          <p>
+            Em PDS, tudo parece contra a população: requisitos mudam, bloqueios aparecem, pessoas se vão,
+            orientadores cobram e um serviço simples pode dar errado quando cada um entende o combinado de um jeito,
+            enfraquecendo o progresso. Mas tudo muda quando o governo resolve focar seus esforços em entender as
+            metodologias ágeis contidas no prédio mais antigo da cidade: Processo de Software. A partir dali, criaram
+            a metodologia ágil GRAND AGILE AUTO VI, para ser capaz de manter a paz e a organização na cidade de PDS.
+          </p>
+        </div>
+      </section>
+
+      <section class="section roles" id="papeis">
+        <h2 class="section-title">PAPÉIS</h2>
+        <div class="role-feature">
+          <div class="role-feature__shade"></div>
+          <div class="role-feature__content page-width">
+            <h3>KINGPIN</h3>
+            <p>
+              Ponto focal com o cliente. Coleta demandas, repassa requisitos, mantém o Product Backlog atualizado
+              juntamente com o time de desenvolvimento e possui autoridade final na triagem, criação, priorização e
+              exclusão de itens do backlog.
+            </p>
+          </div>
+        </div>
+
+        <div class="role-grid page-width">
+          <article class="role-card">
+            <img src="/assets/3462c.png" alt="Kingpin em uma cena urbana noturna" />
+            <div class="role-card__body">
+              <h3>Kingpin</h3><span>Product Owner / P.O</span>
+              <p>Ponto focal com o cliente. Coleta demandas, repassa requisitos e mantém o Product Backlog atualizado.</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <img src="/assets/322e3.png" alt="Equipe de desenvolvimento" />
+            <div class="role-card__body">
+              <h3>DEV4DEV</h3><span>Time de desenvolvimento</span>
+              <p>Equipe autogerenciável que analisa o backlog, projeta fluxos, desenvolve incrementos e implementa testes.</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <img src="/assets/3c4d1.png" alt="Gerente da iteração" />
+            <div class="role-card__body">
+              <h3>G.I.T.E</h3><span>Gerente da iteração</span>
+              <p>Membro do DEV4DEV que garante o cumprimento do processo sem comprometer a autogestão da equipe.</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <img src="/assets/f00a6.png" alt="Revisor técnico" />
+            <div class="role-card__body">
+              <h3>Quartermaster</h3><span>Revisor técnico</span>
+              <p>Papel rotativo responsável pela revisão técnica, validação dos testes, integração e implantação.</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <img src="/assets/4750c.png" alt="Cliente da equipe" />
+            <div class="role-card__body">
+              <h3>Cliente</h3><span>Stakeholder</span>
+              <p>Apresenta suas necessidades ao Kingpin e avalia o incremento, fornecendo feedback à equipe.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lifecycle" id="ciclo">
+        <h2 class="section-title">CICLO DE VIDA E ATIVIDADES</h2>
+        <div class="lifecycle__panel">
+          <div class="page-width activity">
+            <span class="activity__number">01</span>
+            <h3>REFINAMENTO E TRIAGEM DO PRODUCT BACKLOG</h3>
+            <p>
+              Embora todos possam interagir com o Product Backlog, o Kingpin detém a prioridade na criação, revisão e
+              exclusão de itens. Os desenvolvedores (DEV4DEV) revisam os itens prioritários apontando sua viabilidade
+              técnica. Caso identifiquem restrições, registram uma justificativa curta e objetiva seguindo um
+              <a href="https://docs.google.com/document/d/1pSt-45mtyhelSP9E-U9PbydXNi-DijCQcBcDH479bJI/edit?tab=t.ipq3rnv7tpdr" target="_blank" rel="noreferrer">padrão técnico de escrita</a>.
+            </p>
+            <div class="activity__details">
+              <div><strong>PAPÉIS ASSOCIADOS</strong><span>Kingpin e DEV4DEV.</span></div>
+              <div><strong>ARTEFATOS</strong><span>Product Backlog, justificativas e backlog priorizado.</span></div>
+              <div><strong>PRÁTICAS ÁGEIS</strong><span>XP, Scrum e comunicação direta.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section diagram" id="diagrama">
+        <h2 class="section-title">DIAGRAMA DE ATIVIDADES</h2>
+        <div class="view-switch" role="tablist" aria-label="Visualização do diagrama">
+          <button class="view-switch__button active" data-view="mapa" role="tab" aria-selected="true">MAPA</button>
+          <button class="view-switch__button" data-view="diagrama" role="tab" aria-selected="false">DIAGRAMA</button>
+        </div>
+        <div class="diagram__frame page-width">
+          <img id="diagram-image" src="/assets/dd4cd.png" alt="Mapa do ciclo de atividades da metodologia" />
+        </div>
+      </section>
+
+      <section class="section glossary" id="glossario">
+        <h2 class="section-title">GLOSSÁRIO</h2>
+        <article class="glossary-card page-width">
+          <span class="activity__number">01</span>
+          <div>
+            <h3>CRITÉRIO DE FINALIZAÇÃO DE ITEM (CFI)</h3>
+            <p>
+              Critério de finalização de um item específico definido pelo G.I.T.E durante a reunião de planejamento
+              da iteração para cada item selecionado e validado pelo Kingpin, evitando esforço desnecessário e servindo
+              como métrica de sucesso na retrospectiva.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section document" id="documento">
+        <h2 class="section-title">DOCUMENTO</h2>
+        <div class="document__panel page-width">
+          <p>
+            Documento que descreve todo o processo passo a passo, contendo também os templates do padrão técnico de
+            escrita e critérios para alcançar o status Pronto do planejamento da iteração.
+          </p>
+          <a class="document__qr" href="https://docs.google.com/document/d/1pSt-45mtyhelSP9E-U9PbydXNi-DijCQcBcDH479bJI/edit?usp=sharing" target="_blank" rel="noreferrer">
+            <img src="/assets/e3171.png" alt="QR code para abrir o documento do processo" />
+            <span>Abrir documento completo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Feito por Samuel Chad Dantas da Silva e Sarah Beatriz Barbosa do Nascimento para a disciplina de Processos de Software.</p>
+      <a href="#inicio">Voltar ao início</a>
+    </footer>
+  </body>
+</html>
