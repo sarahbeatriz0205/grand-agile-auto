@@ -26,7 +26,7 @@ viewButtons.forEach((button) => {
     });
 
     const isMap = button.dataset.view === "mapa";
-    diagramImage.src = isMap ? "/assets/dd4cd.png" : "/assets/093dc.png";
+    diagramImage.src = isMap ? "assets/dd4cd.png" : "assets/diagrama.png";
     diagramImage.alt = isMap
       ? "Mapa do ciclo de atividades da metodologia"
       : "Diagrama visual das atividades da metodologia";

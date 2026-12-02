@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   display: flex;
   align-items: flex-end;
-  background: url("/assets/30d50.png") center 42% / cover no-repeat;
+  background: url("../assets/30d50.png") center 42% / cover no-repeat;
 }
 .hero__shade {
   position: absolute;
@@ -108,7 +108,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   display: flex;
   align-items: center;
-  background: url("/assets/daf47.png") center / cover no-repeat;
+  background: url("../assets/daf47.png") center / cover no-repeat;
 }
 .story__shade { position: absolute; inset: 0; background: rgba(22,22,39,.7); }
 .story__content { position: relative; padding-top: 180px; }
@@ -124,7 +124,7 @@ img { display: block; max-width: 100%; }
 .roles { padding-bottom: 120px; }
 .role-feature {
   min-height: 770px; position: relative; display: flex; align-items: flex-end;
-  background: url("/assets/3462c.png") center / cover no-repeat;
+  background: url("../assets/3462c.png") center / cover no-repeat;
 }
 .role-feature__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,22,39,.12), rgba(22,22,39,.92)); }
 .role-feature__content { position: relative; padding-bottom: 90px; }
@@ -144,7 +144,7 @@ img { display: block; max-width: 100%; }
 .lifecycle > .section-title { padding-top: 100px; }
 .lifecycle__panel {
   min-height: 583px; display: flex; align-items: center; position: relative;
-  background: linear-gradient(90deg, var(--panel) 0 45%, rgba(32,32,55,.8)), url("/assets/093dc.png") right / 65% auto no-repeat;
+  background: linear-gradient(90deg, var(--panel) 0 45%, rgba(32,32,55,.8)), url("../assets/093dc.png") right / 65% auto no-repeat;
 }
 .activity { padding-block: 70px; }
 .activity__number {
