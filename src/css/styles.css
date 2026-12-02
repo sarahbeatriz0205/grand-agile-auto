@@ -228,3 +228,122 @@ footer a { text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Animações — camada adicional, não altera o layout/visual
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Entrada do hero (roda ao carregar a página) */
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes settle {
+  from { opacity: 0; scale: 1.04; }
+  to   { opacity: 1; scale: 1; }
+}
+.hero__shade { animation: settle 1.6s var(--ease-out) both; }
+.hero__logo  { animation: rise 1s var(--ease-out) .15s both; }
+.hero h1     { animation: rise 1s var(--ease-out) .35s both; }
+.hero p      { animation: rise 1s var(--ease-out) .5s both; }
+
+/* Revelação ao rolar (só ativa quando o JS está presente) */
+html.js :is(
+  .section-title, .author-card, .story__heading, .story p,
+  .role-feature__content > *, .role-card, .activity > *,
+  .activity__details > div, .view-switch, .diagram__frame,
+  .glossary-card, .document__panel > p, .document__qr, footer p, footer a
+):not(.is-visible) {
+  opacity: 0;
+  translate: 0 28px;
+}
+html.js :is(
+  .section-title, .author-card, .story__heading, .story p,
+  .role-feature__content > *, .role-card, .activity > *,
+  .activity__details > div, .view-switch, .diagram__frame,
+  .glossary-card, .document__panel > p, .document__qr, footer p, footer a
+) {
+  transition: opacity .9s var(--ease-out) var(--d, 0s),
+              translate .9s var(--ease-out) var(--d, 0s);
+}
+
+/* Microinterações (hover) — usam `transform`, sem conflito com a revelação */
+html.js .author-card,
+html.js .role-card,
+html.js .glossary-card,
+html.js .document__panel,
+html.js .diagram__frame {
+  transition: opacity .9s var(--ease-out) var(--d, 0s),
+              translate .9s var(--ease-out) var(--d, 0s),
+              transform .45s var(--ease-out),
+              box-shadow .45s var(--ease-out);
+}
+@media (hover: hover) {
+  .author-card:hover,
+  .role-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(217, 121, 123, .18);
+  }
+  .role-card:hover img { scale: 1.05; }
+  .glossary-card:hover { transform: translateY(-3px); }
+}
+.role-card { overflow: hidden; }
+.role-card img { transition: scale .8s var(--ease-out); }
+
+.nav-links a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color .35s var(--ease-out), opacity .35s var(--ease-out);
+}
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.is-active { text-decoration-color: currentColor; }
+
+.view-switch__button {
+  border-bottom: 2px solid transparent;
+  transition: color .35s var(--ease-out), border-color .35s var(--ease-out);
+}
+.view-switch__button:hover { color: var(--pink); }
+.view-switch__button.active { border-bottom-color: var(--pink); }
+
+#diagram-image { transition: opacity .35s ease, scale .6s var(--ease-out); }
+#diagram-image.is-swapping { opacity: 0; scale: .985; }
+
+html.js .document__qr {
+  transition: opacity .9s var(--ease-out) var(--d, 0s), translate .9s var(--ease-out) var(--d, 0s), transform .45s var(--ease-out);
+}
+@media (hover: hover) { .document__qr:hover { transform: scale(1.025); } }
+.document__qr span { transition: opacity .3s ease; }
+.document__qr:hover span { opacity: .8; }
+
+footer a { transition: opacity .3s ease; }
+footer a:hover { opacity: .75; }
+
+.activity__details a,
+.activity > p a { transition: opacity .3s ease; }
+.activity > p a:hover { opacity: .75; }
+
+/* Pulso suave no marcador de localização */
+@keyframes pulse-dot {
+  0%, 100% { scale: 1; opacity: 1; }
+  50%      { scale: .7; opacity: .75; }
+}
+.location-marker::after { animation: pulse-dot 2.8s ease-in-out infinite; }
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.js :is(
+    .section-title, .author-card, .story__heading, .story p,
+    .role-feature__content > *, .role-card, .activity > *,
+    .activity__details > div, .view-switch, .diagram__frame,
+    .glossary-card, .document__panel > p, .document__qr, footer p, footer a
+  ):not(.is-visible) { opacity: 1; translate: none; }
+}
