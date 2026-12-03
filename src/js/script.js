@@ -26,7 +26,7 @@ viewButtons.forEach((button) => {
     });
 
     const isMap = button.dataset.view === "mapa";
-    const nextSrc = isMap ? "assets/dd4cd.png" : "assets/diagrama.png";
+    const nextSrc = isMap ? "assets/mapa.png" : "assets/atividades.png";
     const nextAlt = isMap
       ? "Mapa do ciclo de atividades da metodologia"
       : "Diagrama visual das atividades da metodologia";
@@ -254,6 +254,20 @@ const carouselPanel = document.querySelector(".lifecycle__panel");
 if (carouselPanel) {
   const track = carouselPanel.querySelector(".carousel-track");
   const slides = [...track.querySelectorAll(".activity")];
+  const DEFAULT_IMAGE = "assets/093dc.png";
+
+const shade = document.createElement("div");
+shade.className = "lifecycle__shade";
+
+const backgrounds = slides.map((slide) => {
+  const layer = document.createElement("div");
+  layer.className = "lifecycle__bg";
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.backgroundImage = `url("${slide.dataset.image || DEFAULT_IMAGE}")`;
+  return layer;
+});
+
+carouselPanel.prepend(...backgrounds, shade);
   const prevButton = carouselPanel.querySelector(".carousel-arrow--prev");
   const nextButton = carouselPanel.querySelector(".carousel-arrow--next");
   let slideIndex = 0;
@@ -269,6 +283,9 @@ if (carouselPanel) {
       slide.classList.toggle("is-after", i > slideIndex);
       slide.setAttribute("aria-hidden", String(i !== slideIndex));
       slide.inert = i !== slideIndex;
+      backgrounds.forEach((bg, i) => {
+      bg.classList.toggle("is-visible", i === slideIndex);
+    });
     });
     prevButton.disabled = slideIndex === 0;
     nextButton.disabled = slideIndex === slides.length - 1;

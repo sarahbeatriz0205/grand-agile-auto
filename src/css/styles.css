@@ -144,7 +144,21 @@ img { display: block; max-width: 100%; }
 .lifecycle > .section-title { padding-top: 100px; }
 .lifecycle__panel {
   min-height: 583px; display: flex; align-items: center; position: relative;
-  background: linear-gradient(90deg, var(--panel) 0 45%, rgba(32,32,55,.8)), url("../assets/093dc.png") right / 65% auto no-repeat;
+  background: var(--panel);
+}
+.lifecycle__bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-position: right;
+  background-size: 65% auto;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.lifecycle__bg.is-visible { opacity: 1; }
+
+.lifecycle__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--panel) 0 45%, rgba(32,32,55,.8));
 }
 .activity { padding-block: 70px; }
 .activity__number {
